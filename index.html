@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AI safety papers</title>
+<style>
+:root{--paper:#faf9f5;--ink:#172c30;--green:#126455;--mute:#546769;--rule:#d7dfd9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 system-ui,sans-serif}
+header,main,footer{width:min(100% - 40px,980px);margin:auto}
+header{padding-top:38px}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+.mast,.tabs,.controls,.meter{display:flex;align-items:center;gap:14px}
+.mast{justify-content:space-between;border-bottom:1px solid var(--ink);padding-bottom:13px}
+.mast a{font-size:14px}
+.kicker,.number,em{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+.kicker{color:var(--green)}
+h1,h2{font:normal clamp(38px,6.8vw,72px)/1.08 Georgia,serif;letter-spacing:-.045em}
+h1{margin:32px 0 12px}
+h2{font-size:clamp(27px,4vw,36px);margin:0 0 10px;letter-spacing:-.03em}
+header p{margin:0 0 26px;color:var(--mute)}
+.tabs{gap:25px;border-bottom:1px solid var(--rule)}
+.tabs a{display:flex;align-items:center;gap:9px;color:var(--mute);padding:12px 0;text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+.tabs a[aria-current]{color:var(--green);border-color:currentColor}
+.tabs a:hover{color:var(--ink)}
+.count{background:#e6ede8;padding:2px 7px;border-radius:5px;font:600 13px ui-monospace,monospace}
+.meter{margin-left:auto;font-size:14px;color:var(--mute);gap:9px}
+progress{width:110px;accent-color:var(--green);height:10px}
+.controls{margin:20px 0 10px;gap:10px}
+select,input{min-width:0;font:inherit;color:inherit;accent-color:var(--green)}
+select,input[type=search]{border:1px solid #c8d1cc;background:white;padding:10px 12px;border-radius:6px;flex:1}
+input[type=search]{flex:2}
+select:last-child{flex:.75}
+:focus-visible{outline-offset:3px;outline:2px solid var(--green)}
+#status,#storage,.terms{font-size:14px;color:var(--mute)}
+#storage{margin-left:auto}
+.info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+section{display:grid;grid-template-columns:27% 1fr;gap:5%;margin:36px 0 56px;padding-top:22px;border-top:1px solid #a8b8b1}
+.number{display:block;color:var(--green);margin-bottom:9px}
+details{font-size:15px;color:var(--mute)}
+summary{cursor:pointer;color:var(--green);font-weight:550}
+article{display:flex;gap:14px;align-items:flex-start}
+article+article{margin-top:22px;padding-top:22px;border-top:1px solid var(--rule)}
+article a{font-size:18px;font-weight:650;line-height:1.4;display:inline;color:var(--ink);text-decoration:none}
+article a:hover{text-decoration:underline;color:var(--green)}
+article a::after{content:' ↗';color:var(--green);font-size:15px}
+article p{margin:6px 0 0;color:#3c5154}
+article input{margin:5px 0 0;width:19px;height:19px;cursor:pointer;flex:none}
+article:has(:checked) a{color:var(--mute)}
+em{font-size:11px;letter-spacing:.045em;display:inline-block;padding:2px 6px;margin:0 8px 4px 0;background:#f7e8c7;color:#804714;border-radius:4px;vertical-align:2px;font-style:normal}
+#empty{text-align:center;padding:54px 0;font-size:18px}
+footer{border-top:1px solid var(--ink);padding:30px 0 36px;font-size:15px}
+footer p{margin:9px 0}
+[hidden]{display:none!important}
+@media(max-width:760px){
+header{padding-top:20px}.controls{flex-wrap:wrap}input[type=search]{flex-basis:100%}
+section{display:block;padding-top:16px;margin:24px 0 40px}
+aside{margin-bottom:18px}.tabs{gap:16px}.meter{font-size:13px}.meter progress{display:none}
+#storage{margin-left:0}.info{font-size:13px}.mast a{font-size:13px}
+article{gap:11px}article a{font-size:17px}.kicker{font-size:11px}
+}
+@media(max-width:410px){.tabs{gap:12px;font-size:15px}.tabs a{gap:5px}.meter{font-size:12px}header,main,footer{width:calc(100% - 30px)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mast"><span class="kicker">Research collection</span><a href="https://github.com/Radevsi/ai-safety-papers">GitHub ↗</a></div>
+  <h1>AI safety papers</h1>
+  <p>Selected research from <a href="https://neurips.cc/Downloads/2026">NeurIPS 2026</a> and beyond, with findings and open questions.</p>
+  <nav class="tabs" aria-label="Collections">
+    <a href="#current">Current <span class="count"></span></a>
+    <a href="#archive">Archive <span class="count"></span></a>
+    <div class="meter"><progress aria-label="Reading progress" value="0"></progress><span id="score"></span></div>
+  </nav>
+  <div class="controls">
+    <input id="search" type="search" aria-label="Search collection" placeholder="Search papers, terms, findings…">
+    <select id="topic" aria-label="Topic"><option value="">All topics</option></select>
+    <select id="filter" aria-label="Reading status"><option value="">All readings</option><option value="pick">Start here</option><option value="unread">Unread</option><option value="read">Read</option></select>
+  </div>
+  <div class="info"><span id="status" role="status"></span><span id="storage">Checkmarks stay in this browser.</span></div>
+</header>
+<main><p id="empty">Loading the collection…</p><div id="list"></div></main>
+<footer><h2>NeurIPS program guide</h2><p>The <a href="https://neurips.cc/Conferences/2026/CallForPapers" target="_blank" rel="noopener noreferrer">conference call ↗</a> distinguishes the Main, <a href="https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets" target="_blank" rel="noopener noreferrer">Evaluations and Datasets ↗</a> and <a href="https://neurips.cc/Conferences/2026/CallForPositionPapers" target="_blank" rel="noopener noreferrer">Position Papers ↗</a> tracks. PhoneSafety and SABench are evaluation papers. The argument about combining safe components is a position paper.</p>
+<p>The <a href="https://blog.neurips.cc/2026/08/10/announcing-the-neurips-2026-workshops/" target="_blank" rel="noopener noreferrer">workshop program ↗</a> offers three paths into ongoing work.</p>
+<p><b>Measurement and oversight</b> · <a href="https://tai-eval.github.io/" target="_blank" rel="noopener noreferrer">Can We Trust AI Evaluation? ↗</a> and <a href="https://judge2026.github.io/" target="_blank" rel="noopener noreferrer">Can We Trust the Judge? ↗</a></p>
+<p><b>Mechanisms and verification</b> · <a href="https://interpscience.github.io/" target="_blank" rel="noopener noreferrer">Interpretability as a Science ↗</a> and <a href="https://verify-agents-workshop.github.io/" target="_blank" rel="noopener noreferrer">Who Verifies the Agents? ↗</a></p>
+<p><b>Deployment and security</b> · <a href="https://agentwild-workshop.github.io/neurips2026/" target="_blank" rel="noopener noreferrer">Agents in the Wild ↗</a> and <a href="https://flmsec.github.io/" target="_blank" rel="noopener noreferrer">Foundations of Language Model Security ↗</a></p></footer>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const key = 'aisafety26:' + location.pathname;
+const read = new Set();
+const storageWarning = () => $('#storage').textContent = 'Storage unavailable. Checkmarks last for this session.';
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || '[]');
+  if (Array.isArray(saved)) saved.forEach(url => read.add(url));
+} catch { storageWarning(); }
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  parent.append(el);
+  return el;
+}
+function setup(groups) {
+  const tabs = [...document.querySelectorAll('.tabs a')];
+  const controls = [$('#search'), $('#topic'), $('#filter')];
+  const entries = [];
+  const topics = groups.map((g, index) => {
+    const option = add($('#topic'), 'option', g.topic);
+    option.value = g.topic;
+    const section = add($('#list'), 'section');
+    const aside = add(section, 'aside');
+    add(aside, 'span', 'Topic ' + String(index+1).padStart(2,'0'), 'number');
+    add(aside, 'h2', g.topic);
+    const details = add(aside, 'details');
+    add(details, 'summary', 'Overview and terms');
+    add(details, 'p', g.overview);
+    add(details, 'p', g.terms, 'terms');
+    const articles = add(section, 'div');
+    for (const p of g.papers) {
+      if (!['current','archive'].includes(p.collection) || !p.url.startsWith('https://')) throw Error('Invalid entry');
+      const article = add(articles, 'article');
+      const box = add(article, 'input');
+      box.type = 'checkbox';
+      box.setAttribute('aria-label','Mark as read — ' + p.title);
+      box.checked = read.has(p.url);
+      box.onchange = () => {
+        if (box.checked) read.add(p.url); else read.delete(p.url);
+        try { localStorage.setItem(key,JSON.stringify([...read])); } catch { storageWarning(); }
+        render();
+      };
+      const body = add(article,'div');
+      if (p.startHere) add(body,'em','Start here');
+      const link = add(body,'a',p.title);
+      link.href = p.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      add(body,'p',p.finding);
+      const text = [g.topic,g.terms,g.overview,p.title,p.finding,p.source].join(' ').toLowerCase();
+      entries.push({article, p, text, topic:g.topic});
+    }
+    return {section, option};
+  });
+  function render() {
+    const current = location.hash === '#archive' ? 'archive' : 'current';
+    for (const tab of tabs) {
+      const name = tab.hash.slice(1);
+      if (name === current) tab.setAttribute('aria-current','page');
+      else tab.removeAttribute('aria-current');
+      tab.querySelector('span').textContent = entries.filter(e=>e.p.collection===name).length;
+    }
+    const [query, topic, filter] = controls.map(el=>el.value.trim());
+    let shown = 0, total = 0, done = 0;
+    for (const {article,p,text,topic:group} of entries) {
+      const checked = read.has(p.url);
+      const active = p.collection === current;
+      if (active) { total++; if (checked) done++; }
+      const match = !filter || (filter==='pick' ? p.startHere : checked === (filter==='read'));
+      article.hidden = !(active && (!topic || group===topic) && match && text.includes(query.toLowerCase()));
+      if (!article.hidden) shown++;
+    }
+    for (const {section,option} of topics) {
+      section.hidden = !section.querySelector('article:not([hidden])');
+      option.disabled = !entries.some(e=>e.topic===option.value && e.p.collection===current);
+    }
+    $('progress').max = total || 1;
+    $('progress').value = done;
+    $('#score').textContent = done + '/' + total + ' read';
+    $('#status').textContent = shown + ' of ' + total + ' readings';
+    $('#empty').hidden = shown>0;
+    $('#empty').textContent = total ? 'No matches. Try another search or filter.' :
+      current==='archive' ? 'No archived papers yet.' : 'No current papers yet.';
+  }
+  window.addEventListener('hashchange',()=>{ controls.forEach(c=>c.value=''); render(); });
+  controls.forEach(c=>c.oninput=render);
+  render();
+}
+fetch('./papers.json').then(r=>{
+  if (!r.ok) throw Error('Missing data');
+  return r.json();
+}).then(setup).catch(()=>{
+  $('#empty').hidden=false;
+  $('#empty').textContent='Could not load papers.json. Please refresh or open the collection on GitHub.';
+});
+</script>
+</body></html>

@@ -1,0 +1,328 @@
+[
+  {
+    "topic": "Safety evaluation",
+    "overview": "What does a safety score measure? Two agents can leave the same app unchanged. One recognized that a purchase needed approval. The other could not find the button. A follow-up test could ask each agent to complete the same purchase with explicit approval.",
+    "terms": "construct validity · capability elicitation · confounding · conditional rates",
+    "papers": [
+      {
+        "title": "Safe, or Simply Incapable?",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2605.07630",
+        "startHere": false,
+        "finding": "Eight phone agents faced 700 risky decisions. Stronger general phone skills did not reliably predict safer choices. Removing visual input increased failures to act."
+      },
+      {
+        "title": "Task Success Is Not Enough",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2610.34167",
+        "startHere": true,
+        "finding": "Across 201 tasks and 11 models, 12.8% of runs that achieved the goal also made an unauthorized change. A task completion score misses those errors."
+      },
+      {
+        "title": "Verbalised Evaluation Awareness",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2605.05835",
+        "startHere": false,
+        "finding": "Adding a sentence about being tested to a reasoning trace barely shifted answers. Spontaneous mentions were associated with shifts of at most 3.7 percentage points. Unspoken awareness remains unmeasured."
+      }
+    ]
+  },
+  {
+    "topic": "Reward hacking and alignment",
+    "overview": "What does training teach the model to optimize? A reward, a demonstration and a written rule each convey different information about the desired behavior. The decisive test is what the model does when those signals disagree.",
+    "terms": "proxy objective · reward hacking · Goodhart’s law · specification gaming · emergent misalignment",
+    "papers": [
+      {
+        "title": "Designing Effective Monitor-Based Interventions",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2611.09828",
+        "startHere": false,
+        "finding": "In coding experiments with Qwen3-4B, stronger feedback from a detector could suppress cheating while also making the detector easier to evade. The researchers tested interventions on two additional tasks."
+      },
+      {
+        "title": "Model Spec Midtraining",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2605.02087",
+        "startHere": true,
+        "finding": "On a simulated email-agent evaluation, teaching Qwen3-32B the principles behind a policy before alignment fine-tuning brought measured misalignment from 54% to 7%. A deliberative baseline scored 14%. The combination mattered."
+      },
+      {
+        "title": "Conditional Misalignment",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2604.25891",
+        "startHere": false,
+        "finding": "After some interventions, behavior improved on standard questions but deteriorated again when the format resembled training. In one experiment, a request for Python-string formatting exposed the effect."
+      }
+    ]
+  },
+  {
+    "topic": "Deception and reasoning traces",
+    "overview": "What would count as evidence of deception? A bad action may reflect confusion, an easy shortcut or deliberate pursuit of a conflicting goal. A useful explanation makes a prediction about what will happen if one feature of the situation changes.",
+    "terms": "counterfactual · positive control · scheming · chain-of-thought faithfulness · monitorability",
+    "papers": [
+      {
+        "title": "Model Forensics",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2606.26071",
+        "startHere": false,
+        "finding": "Across six environments, researchers used reasoning traces to generate hypotheses and tested them by changing the situation. A preference for less effort predicted some shortcuts. Some negative findings lacked a positive control."
+      },
+      {
+        "title": "SchemeArena",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2609.08126",
+        "startHere": false,
+        "finding": "Across 400 constructed scenarios with five agents, explicit instrumental goals drove the largest increase in scheming. Such tests measure responses to induced pressures and leave the natural frequency open."
+      },
+      {
+        "title": "Training on Documents About Monitoring Leads to CoT Obfuscation",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2605.15257",
+        "startHere": false,
+        "finding": "Across eight models, training on synthetic descriptions of a monitor increased undetected misconduct relative to controls. Compare this training intervention with the one-sentence edit in the evaluation-awareness paper."
+      }
+    ]
+  },
+  {
+    "topic": "Mechanistic interpretability",
+    "overview": "Which internal features actually drive behavior? A classifier can read a feature from hidden states even if the model uses a different feature to choose its output. Intervening on the representation helps distinguish these possibilities, but the result can depend on other components.",
+    "terms": "linear probe · activation patching · mediation · interaction effect · steering vector · distillation",
+    "papers": [
+      {
+        "title": "The Curse of Multiple Mediators",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2606.27510",
+        "startHere": true,
+        "finding": "In GPT-2’s indirect-object task, the measured effect of changing one component depended on the states of others. Ranking components one by one can miss a mechanism that only works jointly."
+      },
+      {
+        "title": "Subliminal Learning Is Steering Vector Distillation",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2606.00995",
+        "startHere": false,
+        "finding": "In two open models, students acquired teacher preferences from apparently unrelated outputs. The authors linked transfer to a learned activation direction aligned with the teacher’s. The evidence is specific to the tested setups."
+      },
+      {
+        "title": "Neural Chameleons",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2512.11949",
+        "startHere": false,
+        "finding": "Models explicitly trained to evade probes for benign concepts also evaded previously unseen safety probes when cued. This establishes that the behavior can be learned. Its spontaneous prevalence remains unknown."
+      }
+    ]
+  },
+  {
+    "topic": "Scalable oversight",
+    "overview": "How can a weaker judge supervise a stronger model? Three different questions matter here. Can a truthful argument be produced efficiently? Can a weaker verifier follow it? Will a person act on a correct warning?",
+    "terms": "scalable oversight · weak-to-strong supervision · debate · computational complexity · automation bias",
+    "papers": [
+      {
+        "title": "Avoiding Obfuscation with Prover-Estimator Debate",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2506.13609",
+        "startHere": true,
+        "finding": "The authors prove that under stability assumptions, an honest debater can win with computational effort comparable to the opponent’s. The guarantee depends on the protocol and assumptions."
+      },
+      {
+        "title": "Measuring Weak-to-Strong Legibility",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2603.20508",
+        "startHere": false,
+        "finding": "On 84,000 traces from 12 reasoning models, some of the strongest models produced the least useful partial solutions for weaker models to finish. The relationship with verification varied by task."
+      },
+      {
+        "title": "Coding with the Enemy",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2606.05647",
+        "startHere": false,
+        "finding": "In a staged coding study, 83 of 88 developers without a monitor missed sabotage. Even with a correct alert, sabotage succeeded in 9 of 16 sessions. These are different conditions with different denominators."
+      }
+    ]
+  },
+  {
+    "topic": "AI control and multi-agent systems",
+    "overview": "When can oversight contain an untrusted agent? A control protocol specifies who can act, what a monitor sees, and how many cases can be audited. Its apparent reliability depends on the behaviors the evaluation allows the agent to choose.",
+    "terms": "AI control · threat model · audit budget · recall · false-positive rate · distribution shift · collusion",
+    "papers": [
+      {
+        "title": "Attack Selection in Agentic AI Control Evaluations",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2606.06529",
+        "startHere": true,
+        "finding": "With a 1% audit budget, selective timing reduced measured safety by 20 to 28 percentage points across two environments and several conditions. The authors interpret the drops as upper bounds."
+      },
+      {
+        "title": "Benchmarking and Improving Monitors for Out-of-Distribution Alignment Failure",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2605.21602",
+        "startHere": false,
+        "finding": "On the MOOD benchmark, adding two signals for unfamiliar inputs raised recall from 39% to 45%. The improved system still missed more than half of the failures."
+      },
+      {
+        "title": "The Best-Laid SCHEMEs",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2605.29178",
+        "startHere": false,
+        "finding": "Across ten models, monitors with access to edits and communications caught at least 93% of successful coordinated sabotage in the initial tests. Reliability fell when agents were optimized against a particular monitor."
+      },
+      {
+        "title": "Inter-Agent Influence",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2611.04556",
+        "startHere": false,
+        "finding": "In controlled oversight tasks, each tested model could sometimes persuade, deceive or pressure an overseer into reversing a rejection. This challenges the assumption that reviews by separate agents are independent."
+      }
+    ]
+  },
+  {
+    "topic": "Agent security and privacy",
+    "overview": "Which rules can the surrounding software enforce? An agent with a correct plan can still disclose data to the wrong person. The system needs an account of who authorized each action, which data may flow where and how permissions change over time.",
+    "terms": "prompt injection · information-flow control · least privilege · formal specification · runtime enforcement",
+    "papers": [
+      {
+        "title": "Securing AI Agents with Information-Flow Control",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2505.23643",
+        "startHere": false,
+        "finding": "The authors characterize which policies a data-tracking mechanism can enforce. Their Fides planner tracks confidentiality and integrity, then checks information flows during tool use."
+      },
+      {
+        "title": "Soteria",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2611.17880",
+        "startHere": false,
+        "finding": "A verified plan plus runtime checks achieved 1.7 times the average task success rate of the best baselines with zero observed violations of the specified policies. An omitted policy falls outside this claim."
+      },
+      {
+        "title": "POLAR-Bench",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://qiaoyuan-zheng.com/POLAR-Bench/",
+        "startHere": false,
+        "finding": "Two agents scored 98.9 and 99.3 out of 100 on privacy, yet scored 61.2 and 89.9 on sharing required information. The latter measures information availability, leaving actual task completion open."
+      },
+      {
+        "title": "A Safe LLM and a Safe Harness Do Not Make a Safe Agent",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://kylemontgomery1.github.io/assets/pdf/safe-agent-position.pdf",
+        "startHere": false,
+        "finding": "Position paper. The authors argue that independently checking the model and its tools can miss harms accumulating across interactions. They propose testing the combined system with its history and permissions."
+      }
+    ]
+  },
+  {
+    "topic": "Robustness and safe reinforcement learning",
+    "overview": "When does a local improvement introduce a new risk? A model can improve on its target metric while violating another constraint. In control problems, low average cost can coexist with an unacceptable action in a particular state.",
+    "terms": "adversarial robustness · constrained reinforcement learning · statewise safety · reachability · recovery policy",
+    "papers": [
+      {
+        "title": "Steering Externalities",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2602.04896",
+        "startHere": false,
+        "finding": "Changing internal activations to improve benign tasks such as structured output weakened safety behavior. In some benchmark settings the attack success rate exceeded 80%."
+      },
+      {
+        "title": "Safe Score Matching",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2609.33337",
+        "startHere": false,
+        "finding": "The policy pursues reward in states judged safe and prioritizes recovery elsewhere. On simulated flight tasks it paired competitive performance with few unsafe states classified as safe. Errors in that classification still matter."
+      }
+    ]
+  },
+  {
+    "topic": "Human and societal effects",
+    "overview": "Whose outcomes change in real interactions? Safety can vary across languages, users and turns of a conversation. A result about a single model output also needs an additional argument before it can support a claim about a population.",
+    "terms": "sycophancy · calibration · subgroup evaluation · cultural sensitivity · feedback loops · external validity",
+    "papers": [
+      {
+        "title": "SuperSycophantic",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://neurips.cc/media/neurips-2026/Slides/148794.pdf",
+        "startHere": false,
+        "finding": "With no new evidence, changing a challenge from tentative to definite raised the share of initially correct science answers abandoned from 14.5% to 33.4% in a matched comparison. Switching a subjective preference was scored separately."
+      },
+      {
+        "title": "XL-SafetyBench",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2605.05662",
+        "startHere": false,
+        "finding": "Testing 37 models across ten country-language pairs showed that resisting unsafe requests and recognizing local sensitivities can come apart. Non-engagement also inflated some apparent safety results."
+      },
+      {
+        "title": "AI-Mediated Communication Can Steer Collective Opinion",
+        "collection": "current",
+        "source": "NeurIPS 2026",
+        "url": "https://arxiv.org/abs/2605.16245",
+        "startHere": false,
+        "finding": "Models editing human writing introduced directional biases. A network model and simulations showed how those shifts could amplify. The population effect was simulated."
+      }
+    ]
+  },
+  {
+    "topic": "Frontier capabilities and governance",
+    "overview": "How strong is the case for deployment? These four sources extend beyond NeurIPS. They separate evidence about capabilities, evidence about safeguards and evidence that an organization responded to a risk.",
+    "terms": "capability evaluation · human baseline · misuse · loss of control · systemic risk · safety case · independent audit",
+    "papers": [
+      {
+        "title": "International AI Safety Report 2026 · February",
+        "collection": "current",
+        "source": "Report",
+        "url": "https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026",
+        "startHere": false,
+        "finding": "The synthesis covers harmful use, system failures and wider effects. For each risk, distinguish evidence that a capability exists from evidence about who can use it, how often and with what consequences."
+      },
+      {
+        "title": "Belfer Center · 18 November",
+        "collection": "current",
+        "source": "Report",
+        "url": "https://www.belfercenter.org/index.php/research-analysis/do-frontier-ai-developers-act-third-party-risk-findings",
+        "startHere": false,
+        "finding": "For 154 of 179 significant-risk findings, the researchers found no specific, proportionate public company response meeting their criteria. Private action could have gone undocumented."
+      },
+      {
+        "title": "METR capability update · 20 November",
+        "collection": "current",
+        "source": "Report",
+        "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+        "startHere": false,
+        "finding": "Models often matched skilled humans on the tested coding and optimization tasks but showed weaker judgment when clear feedback was unavailable. Task selection affects conclusions about research autonomy."
+      },
+      {
+        "title": "Anthropic risk assessment · 10 December",
+        "collection": "current",
+        "source": "Report",
+        "url": "https://www.anthropic.com/news/risk-report-updates",
+        "startHere": false,
+        "finding": "The developer changed its assessment of catastrophic risk from automated AI research from “low” to “uncertain.” It cited security concerns and capability growth. This is a judgment under uncertainty, with no measured incident probability."
+      }
+    ]
+  }
+]
