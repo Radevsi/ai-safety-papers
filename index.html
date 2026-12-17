@@ -63,13 +63,16 @@ aside{margin-bottom:18px}.tabs{gap:16px}.meter{font-size:13px}.meter progress{di
 article{gap:11px}article a{font-size:17px}.kicker{font-size:11px}
 }
 @media(max-width:410px){.tabs{gap:12px;font-size:15px}.tabs a{gap:5px}.meter{font-size:12px}header,main,footer{width:calc(100% - 30px)}}
+article .source-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+article .source-links a{font-size:13px;color:var(--green);font-weight:600}
+article .source-links a::after{font-size:12px}
 </style>
 </head>
 <body>
 <header>
   <div class="mast"><span class="kicker">Research collection</span><a href="https://github.com/Radevsi/ai-safety-papers">GitHub ↗</a></div>
   <h1>AI safety papers</h1>
-  <p>Selected research from <a href="https://neurips.cc/Downloads/2026">NeurIPS 2026</a> and beyond, with findings and open questions.</p>
+  <p>Selected research from <a href="https://neurips.cc/Downloads/2026">NeurIPS 2026</a> and beyond, with findings and open questions. <a href="https://github.com/Radevsi/ai-safety-papers/blob/main/papers/SOURCES.md">Source PDFs ↗</a></p>
   <nav class="tabs" aria-label="Collections">
     <a href="#current">Current <span class="count"></span></a>
     <a href="#archive">Archive <span class="count"></span></a>
@@ -105,7 +108,7 @@ function add(parent, tag, text, cls) {
   parent.append(el);
   return el;
 }
-function setup(groups) {
+function setup(groups, sources) {
   const tabs = [...document.querySelectorAll('.tabs a')];
   const controls = [$('#search'), $('#topic'), $('#filter')];
   const entries = [];
@@ -140,6 +143,23 @@ function setup(groups) {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       add(body,'p',p.finding);
+      const source = sources[p.url];
+      if (source) {
+        const links = add(body,'div',null,'source-links');
+        const local = source.local && 'papers/' + encodeURIComponent(source.local);
+        const primary = local && source.local_sha256 === source.preferred_sha256
+          ? local : source.preferred_pdf;
+        const files = [[source.version + ' PDF',primary],['Conference record',source.neurips]];
+        if (local && local !== primary) files.push(['arXiv PDF',local]);
+        for (const [label, href] of files) {
+          if (!href.startsWith('https://') && !href.startsWith('papers/')) continue;
+          const a = add(links,'a',label);
+          a.href = href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.setAttribute('aria-label',label + ' — ' + p.title);
+        }
+      }
       const text = [g.topic,g.terms,g.overview,p.title,p.finding,p.source].join(' ').toLowerCase();
       entries.push({article, p, text, topic:g.topic});
     }
@@ -179,10 +199,11 @@ function setup(groups) {
   controls.forEach(c=>c.oninput=render);
   render();
 }
+const sources = fetch('./papers/sources.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
 fetch('./papers.json').then(r=>{
   if (!r.ok) throw Error('Missing data');
   return r.json();
-}).then(setup).catch(()=>{
+}).then(async groups => setup(groups, await sources)).catch(()=>{
   $('#empty').hidden=false;
   $('#empty').textContent='Could not load papers.json. Please refresh or open the collection on GitHub.';
 });

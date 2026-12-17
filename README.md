@@ -4,6 +4,12 @@
 
 A curated reading list on AI safety, starting with 28 papers from the [NeurIPS 2026 program](https://neurips.cc/Downloads/2026) and four reports. Each entry links to the paper, project page or conference slides and summarizes the finding. Expand a topic to see the research question and key terms.
 
+## Source papers
+
+[Browse the 28 full texts](papers/SOURCES.md) or [open the PDF folder](papers/). The index identifies NeurIPS-marked copies, arXiv versions and external sources. After cloning, run `python3 papers/download.py` to collect the preferred PDFs in `~/Downloads/ai-safety-papers` for personal reading. The script needs curl and verifies the files against the recorded SHA-256 checksums.
+
+The site matches entries in [the source index](papers/sources.json) by their original URL. Moving a paper between Current and Archive preserves the PDF links and reading progress.
+
 ## Maintain the collection
 
 [Edit papers.json on GitHub](https://github.com/Radevsi/ai-safety-papers/edit/main/papers.json) and find the title.
